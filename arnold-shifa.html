@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnold &amp; Shifa — offhours</title>
+<meta name="description" content="Two agents, one athlete: how a single long chat became a structured handover between an interpretation agent and an execution agent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .case-page { padding: 72px 0 96px; }
+  .back { font-family: var(--mono); font-size: 13px; color: var(--paper-dim); }
+  .case-page h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 4.5vw, 3rem); margin: 24px 0 12px; }
+  .case-page .meta { font-family: var(--mono); font-size: 13px; color: var(--brass); margin-bottom: 36px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .case-page p { max-width: var(--measure); color: var(--paper-dim); margin: 0 0 20px; font-size: 1.02rem; }
+  .case-page h2 { font-family: var(--display); font-weight: 400; font-size: 1.5rem; color: var(--paper); margin: 48px 0 16px; }
+  .schema { background: var(--ink-raised); border: 1px solid var(--wire); padding: 22px 24px; font-family: var(--mono); font-size: 13px; color: var(--paper-dim); overflow-x: auto; margin: 24px 0; line-height: 1.7; }
+  .schema .key { color: var(--signal); }
+  .schema .str { color: var(--brass); }
+  ul.plain { max-width: var(--measure); color: var(--paper-dim); padding-left: 20px; }
+  ul.plain li { margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <div class="nav-mark"><a href="../index.html" style="color:inherit">off<span>hours</span></a></div>
+    <div class="nav-links"><a href="../index.html#work">All work</a></div>
+  </div>
+</nav>
+
+<main class="case-page">
+  <div class="wrap">
+    <a class="back" href="../index.html#work">← offhours</a>
+    <div class="meta">Personal project · multi-agent system</div>
+    <h1>Arnold &amp; Shifa</h1>
+
+    <p>I train like a competitive athlete alongside a full-time job — ten to twelve sessions a week. That only works if recovery, nutrition, and load stay tightly coordinated, without turning into a second job of tracking and deciding.</p>
+
+    <p>For months I ran the whole thing in one long chat: training, sleep, stress, nutrition, all threaded together. It worked, surprisingly well, until it didn't. The chat slowed down. Basic things like file uploads stopped working. And underneath that, a more honest problem: the "intelligence" in that thread was never designed. It had just accumulated.</p>
+
+    <h2>Splitting interpretation from execution</h2>
+    <p>The rebuild wasn't about a smarter prompt. It was about refusing to let one agent do two jobs.</p>
+
+    <ul class="plain">
+      <li><strong>Arnold</strong> reads training load, recovery signals, and daily constraints. He doesn't plan meals — he decides what today actually demands.</li>
+      <li><strong>Shifa</strong> never sees the raw training log. She only sees what Arnold hands her: a structured fueling requirement. No guessing, no re-interpreting the day from scratch.</li>
+    </ul>
+
+    <p>The first version of this handover was conversational — I'd read Arnold's answer and relay it to Shifa in my own words. That's where it broke down. Every relay was a fresh interpretation, and interpretations drift. The fix wasn't a better prompt, it was removing the relay:</p>
+
+    <div class="schema">
+<span class="key">{</span><br>
+&nbsp;&nbsp;<span class="key">"date"</span>: <span class="str">"2026-08-17"</span>,<br>
+&nbsp;&nbsp;<span class="key">"training_load"</span>: <span class="str">"high"</span>,<br>
+&nbsp;&nbsp;<span class="key">"recovery_status"</span>: <span class="str">"elevated_stress"</span>,<br>
+&nbsp;&nbsp;<span class="key">"fueling_requirements"</span>: <span class="key">{</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"carb_target_g"</span>: 380,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"timing_notes"</span>: <span class="str">"pre-session, 2h window"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"constraints_active"</span>: [<span class="str">"gluten_free"</span>]<br>
+&nbsp;&nbsp;<span class="key">}</span><br>
+<span class="key">}</span>
+    </div>
+
+    <p>Shifa reads this object, never Arnold's prose. The handover became deterministic instead of interpretation-prone — and the second shift, moving from chat memory to a proper knowledge layer (structured notes on baseline, constraints, goals, and training principles), meant each agent only ever sees what it actually needs.</p>
+
+    <h2>Where it's going</h2>
+    <p>The same pattern is extending into a small modular set: a data layer tracking metrics and trends, a recovery layer watching stress and sleep, an experimental layer for visual exercise support. Each addition is easy exactly because the interface — structured handoff, not shared chat history — doesn't change.</p>
+
+    <h2>The part that transfers</h2>
+    <p>None of this is really about fitness. It's about a pattern I keep coming back to professionally: work doesn't get replaced by AI, it gets redistributed — between people and agents, and between agents themselves. What decides how well that redistribution works is never the model. It's whether the handover between the parts is structured enough to trust.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="footer-note">Sebastian Haase. Static site, built for GitHub Pages.</div>
+    <div class="footer-links">
+      <a href="https://legalfrontier.io">legalfrontier.io ↗</a>
+      <a href="https://github.com/haases-AI/offhours">GitHub ↗</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

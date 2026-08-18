@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>offhours — Sebastian Haase</title>
+<meta name="description" content="What a lawyer builds after hours. Multi-agent systems, human-in-the-loop control, and the handover between people and machines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="nav-mark">off<span>hours</span></div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#principles">Principles</a>
+      <a href="#brewing">Brewing</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-eyebrow">Sebastian Haase — lawyer, off the clock</div>
+      <h1>I spend my evenings figuring out <em>who decides</em> — the person, or the agent.</h1>
+      <p class="hero-sub">By day I work on legal data and AI transformation. After hours I build small systems that test the same question at a smaller scale — <strong>what can run on its own, and where does it have to stop and ask.</strong></p>
+
+      <div class="signature">
+        <svg viewBox="0 0 1000 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sig-title">
+          <title id="sig-title">A line showing control passing between agent and human at defined handover points</title>
+          <line x1="0" y1="45" x2="1000" y2="45" stroke="#3a3d47" stroke-width="1"/>
+          <line x1="0" y1="45" x2="230" y2="45" stroke="#7fa88a" stroke-width="2"/>
+          <circle cx="230" cy="45" r="6" fill="#14161c" stroke="#c98d4f" stroke-width="2"/>
+          <line x1="230" y1="45" x2="260" y2="45" stroke="#c98d4f" stroke-width="2" stroke-dasharray="2 4"/>
+          <line x1="260" y1="45" x2="560" y2="45" stroke="#7fa88a" stroke-width="2"/>
+          <circle cx="560" cy="45" r="6" fill="#14161c" stroke="#c98d4f" stroke-width="2"/>
+          <line x1="560" y1="45" x2="590" y2="45" stroke="#c98d4f" stroke-width="2" stroke-dasharray="2 4"/>
+          <line x1="590" y1="45" x2="820" y2="45" stroke="#7fa88a" stroke-width="2"/>
+          <circle cx="820" cy="45" r="6" fill="#14161c" stroke="#c98d4f" stroke-width="2"/>
+          <line x1="820" y1="45" x2="850" y2="45" stroke="#c98d4f" stroke-width="2" stroke-dasharray="2 4"/>
+          <line x1="850" y1="45" x2="1000" y2="45" stroke="#7fa88a" stroke-width="2"/>
+        </svg>
+        <div class="signature-caption">
+          <span><span class="agent">— agent runs</span> · <span class="human">● handover</span></span>
+          <span>a shape that repeats in every project below</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="principles">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <div>
+          <h2>How these are built</h2>
+          <p class="section-lead">Four things I keep re-learning, in fitness apps as much as in legal software.</p>
+        </div>
+      </div>
+
+      <div class="principles">
+        <div class="principle">
+          <span class="tag">Interpretation ≠ execution</span>
+          <h3>Split the roles before you split the code</h3>
+          <p>One agent reads the situation and decides what's needed. A different one carries it out. Collapsing both into a single thread is how "it just works" quietly turns into "it just guesses."</p>
+        </div>
+        <div class="principle">
+          <span class="tag">No open chat</span>
+          <h3>Structured handoffs, not paraphrased ones</h3>
+          <p>Passing a plain-text summary between agents loses exactly the detail that mattered. A defined object — fields, not prose — is what makes a handover repeatable instead of lucky.</p>
+        </div>
+        <div class="principle">
+          <span class="tag">Knowledge, not memory</span>
+          <h3>Persistent state beats a long chat</h3>
+          <p>A conversation that "remembers everything" is really one long, fragile thread. A proper knowledge layer survives the chat ending — and lets you see exactly what an agent knew when it acted.</p>
+        </div>
+        <div class="principle">
+          <span class="tag">Control is a layer</span>
+          <h3>Autonomy needs a place to stop</h3>
+          <p>The interesting part isn't automation, it's knowing precisely where it must pause. A good stop is designed in from the start, not bolted on after something goes wrong.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <div>
+          <h2>Two things built off the clock</h2>
+          <p class="section-lead">Neither started as a product. Both turned into a small case study on where control should sit.</p>
+        </div>
+      </div>
+
+      <article class="case">
+        <div class="case-body">
+          <div class="case-kicker"><span class="dot"></span> Personal project · multi-agent system</div>
+          <h3>Arnold &amp; Shifa</h3>
+          <p>Training like a competitive athlete alongside a full-time job means recovery, nutrition, and load all have to stay in sync — without becoming a second job to manage. It started as one very long chat that worked, until one day it didn't: too much state, no real memory, no way to see why it said what it said.</p>
+          <p>Rebuilt as two agents instead of one thread. Arnold reads training load and daily constraints and turns each day into a structured requirement. Shifa only ever sees that requirement — never the raw training log — and turns it into something usable. The interesting failure, and the fix, was the handover between them.</p>
+          <div class="case-flow">
+            <span class="step">Arnold interprets</span>
+            <span class="arrow">→</span>
+            <span class="step stop">structured handoff</span>
+            <span class="arrow">→</span>
+            <span class="step">Shifa executes</span>
+          </div>
+          <div class="case-links">
+            <a href="case-studies/arnold-shifa.html">Read the case study →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-body">
+          <div class="case-kicker"><span class="dot"></span> Skill · domain-agnostic control layer</div>
+          <h3>The stop, as its own skill</h3>
+          <p>Most human-in-the-loop designs bury the "ask a person" logic inside whatever skill is doing the actual work — a review skill, a drafting skill, a data skill. That means every new capability has to re-invent when to stop.</p>
+          <p>This one doesn't do any of the underlying work. It reads a small, structured signal — a flag, a category, a confidence score — that any other skill can emit, and forces an explicit human decision before anything proceeds. The skill being checked never has to know a human is watching. The control layer sits outside it entirely.</p>
+          <div class="case-flow">
+            <span class="step">any skill runs</span>
+            <span class="arrow">→</span>
+            <span class="step">risk signal emitted</span>
+            <span class="arrow">→</span>
+            <span class="step stop">forced human decision</span>
+          </div>
+          <div class="case-links">
+            <a href="case-studies/hitl-skill.html">Read the case study →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="brewing">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <div>
+          <h2>Also brewing</h2>
+          <p class="section-lead">Smaller, not written up yet — kept here at a smaller scale.</p>
+        </div>
+      </div>
+
+      <div class="brewing-list">
+        <div class="brewing-item">
+          <span class="name">Artefact splitter</span>
+          <span class="status">concept</span>
+        </div>
+        <div class="brewing-item">
+          <span class="name">Subsumption as a prompt pattern</span>
+          <span class="status">concept</span>
+        </div>
+        <div class="brewing-item">
+          <span class="name">Persistent knowledge layer, extracted</span>
+          <span class="status">concept</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="footer-note">Sebastian Haase. Static site, built for GitHub Pages.</div>
+    <div class="footer-links">
+      <a href="https://legalfrontier.io">legalfrontier.io ↗</a>
+      <a href="https://github.com/haases-AI/offhours">GitHub ↗</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
